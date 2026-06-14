@@ -1,0 +1,1703 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> DEEP CTC – Premium Computer Training Center</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        /* ================= CSS VARIABLES ================= */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --cursor-color: rgba(37, 99, 235, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.15);
+            --input-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b1120;
+            --surface: #1e293b;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.25);
+            --input-bg: #0f172a;
+        }
+
+        /* ================= GLOBAL RESETS ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background 0.4s, color 0.4s;
+        }
+
+        @media (min-width: 992px) {
+            body {
+                cursor: none;
+            }
+        }
+
+        /* ================= CUSTOM CURSOR (DESKTOP ONLY) ================= */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
+        }
+
+        .cursor-trail {
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--cursor-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: 0.1s ease-out;
+        }
+
+        a:hover~.cursor,
+        button:hover~.cursor {
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+        }
+
+        @media (max-width: 991px) {
+
+            .cursor,
+            .cursor-trail {
+                display: none !important;
+            }
+        }
+
+        /* ================= PRELOADER & PROGRESS ================= */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: 0.5s;
+        }
+
+        .loader-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 0.7;
+            }
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient);
+            z-index: 9998;
+            width: 0%;
+        }
+
+        /* ================= TYPOGRAPHY & LAYOUT ================= */
+        .section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .subtext {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+            color: #fff;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            box-shadow: var(--shadow);
+        }
+
+        [data-theme="dark"] .navbar.scrolled {
+            background: rgba(11, 17, 32, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .theme-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 120px 5% 50px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin: 20px 0;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-wrapper {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .typing-text {
+            color: var(--primary);
+            font-weight: 700;
+            border-right: 2px solid var(--primary);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        /* Moved Shapes INSIDE hero to prevent horizontal scroll */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: float 10s infinite alternate;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -150px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -50px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* ================= STATS ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transform: translateY(-50px);
+            z-index: 10;
+            position: relative;
+            box-shadow: var(--shadow);
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stats-grid h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stats-grid p {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* ================= COURSES ================= */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            transform-style: preserve-3d;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .course-card .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .course-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .course-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .card-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .card-link:hover {
+            gap: 12px;
+        }
+
+        /* ================= GAMES ZONE ================= */
+        .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .game-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .game-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .quote-display {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            min-height: 80px;
+            line-height: 1.5;
+            font-weight: 500;
+            word-wrap: break-word;
+        }
+
+        .quote-display .correct {
+            color: #10b981;
+        }
+
+        .quote-display .incorrect {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 3px;
+        }
+
+        .typing-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 2px solid var(--border);
+            padding: 15px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .typing-input:focus {
+            border-color: var(--primary);
+        }
+
+        .typing-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .memory-game {
+            width: 100%;
+            max-width: 350px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .mem-card {
+            aspect-ratio: 1;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+        }
+
+        .mem-card.flip {
+            transform: rotateY(180deg);
+        }
+
+        .mem-front,
+        .mem-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .mem-front {
+            background: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1.8rem;
+        }
+
+        .mem-back {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* ================= GALLERY ================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+
+        /* ================= FORM ================= */
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus~label,
+        .input-group input:valid~label,
+        .input-group textarea:focus~label,
+        .input-group textarea:valid~label {
+            top: -20px;
+            left: 5px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        select option {
+            background: var(--surface);
+            color: var(--text-main);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 50px 5% 20px;
+            overflow-x: hidden;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            background: var(--input-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* UTILITIES */
+        #toastBox {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10000;
+        }
+
+        .toast {
+            width: 300px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            transform: translateX(120%);
+            transition: 0.4s;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .toast.active {
+            transform: translateX(0);
+        }
+
+        .toast.success i {
+            color: #10b981;
+            font-size: 1.3rem;
+        }
+
+        .toast.error i {
+            color: #ef4444;
+            font-size: 1.3rem;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            text-decoration: none;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= 100% MOBILE RESPONSIVE FIXES ================= */
+        @media(max-width: 990px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: -1;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                z-index: 1000;
+            }
+
+            .nav-actions .btn-primary {
+                display: none;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .section {
+                padding: 60px 5%;
+            }
+
+            .hero {
+                padding-top: 120px;
+                min-height: auto;
+                padding-bottom: 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .typing-wrapper {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                transform: translateY(0);
+                margin-top: -30px;
+                margin-bottom: 40px;
+                grid-template-columns: 1fr 1fr;
+                padding: 20px;
+                width: 100%;
+                gap: 15px;
+            }
+
+            .stats-grid h2 {
+                font-size: 2rem;
+            }
+
+            .stats-grid i {
+                font-size: 1.5rem;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: left;
+                gap: 25px;
+            }
+
+            .filter-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-box {
+                padding: 20px 15px;
+            }
+
+            .memory-game {
+                gap: 8px;
+            }
+
+            .mem-front {
+                font-size: 1.5rem;
+            }
+
+            .btn-primary {
+                width: 100%;
+                padding: 12px;
+            }
+
+            #toastBox {
+                right: 50%;
+                transform: translateX(50%);
+                bottom: 20px;
+            }
+
+            .toast {
+                width: 90vw;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR (Desktop) -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <i class="fa-solid fa-graduation-cap loader-icon"></i>
+        <div class="loader-text">Loading Excellence...</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-graduation-cap" style="font-size: 2rem; color: var(--primary);"></i>
+            <div>
+                <h3>DEEP <span>CTC</span></h3>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#courses">Programs</a>
+            <a href="#student-zone">Student Zone</a>
+            <a href="#gallery">Campus</a>
+        </nav>
+        <div class="nav-actions">
+            <!-- Icon changed to sun for dark mode default -->
+            <button class="theme-btn" id="themeToggle"><i class="fa-solid fa-sun"></i></button>
+            <a href="#apply" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Enroll Now</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+
+        <div class="hero-content reveal active">
+            <span class="section-tag">An ISO Certified Institute</span>
+            <h1>Future-Proof Your Career with <span class="highlight">Expert Skills</span></h1>
+            <div class="typing-wrapper">Master <span class="typing-text" id="type-text"></span></div>
+            <p class="subtext" style="margin-bottom: 30px;">Get practical, industry-aligned training, professional
+                certification, and dedicated placement support to kickstart your tech journey.</p>
+            <div style="display:flex; gap:15px; justify-content:center; flex-wrap: wrap; width: 100%;">
+                <a href="#courses" class="btn-primary">Explore Programs <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#apply" class="btn-primary"
+                    style="background: var(--surface); color: var(--text-main); border: 1px solid var(--border);">Contact
+                    Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="section" style="padding-top: 0; padding-bottom: 20px;">
+        <div class="stats-grid reveal">
+            <div class="stat-item"><i class="fa-solid fa-user-graduate"></i>
+                <h2 class="counter" data-target="4500">0</h2>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-item"><i class="fa-solid fa-book-open-reader"></i>
+                <h2 class="counter" data-target="25">0</h2>
+                <p>Expert Courses</p>
+            </div>
+            <div class="stat-item"><i class="fa-solid fa-award"></i>
+                <h2 class="counter" data-target="15">0</h2>
+                <p>Years Legacy</p>
+            </div>
+            <div class="stat-item"><i class="fa-solid fa-briefcase"></i>
+                <h2 class="counter" data-target="100">0</h2>
+                <p>% Assistance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COURSES SECTION -->
+    <section class="section" id="courses">
+        <div class="section-header reveal">
+            <span class="section-tag">Learning Paths</span>
+            <h2 class="section-title">Our Premium <span>Courses</span></h2>
+            <p class="subtext">Choose from our wide range of professional computer courses designed to make you
+                industry-ready.</p>
+        </div>
+
+        <div class="filter-container reveal">
+            <button class="filter-btn active" data-filter="all">All Courses</button>
+            <button class="filter-btn" data-filter="it">IT & Fundamentals</button>
+            <button class="filter-btn" data-filter="finance">Accounting</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="tech">Modern Tech</button>
+        </div>
+
+        <div class="course-grid reveal">
+            <!-- IT & Fundamentals -->
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>ADCA</h3>
+                <p>Advance Diploma in Computer Applications. Complete mastery from basics to advanced programming.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-desktop"></i></div>
+                <h3>DCA</h3>
+                <p>Diploma in Computer Applications. Build a strong foundation in OS, internet, and MS Office utilities.
+                </p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-certificate"></i></div>
+                <h3>CCA</h3>
+                <p>Certificate in Computer Applications. Short-term quick learning for fundamental computer operations.
+                </p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>ADIT</h3>
+                <p>Advance Diploma in Information Technology. High-end training for future IT professionals.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>ADCA+</h3>
+                <p>Enhanced Advance Diploma in Computer Applications with specialized modules and project work.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-code"></i></div>
+                <h3>ADCA Pro</h3>
+                <p>Professional level ADCA with in-depth programming, software development, and database management.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+             <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>DCA+</h3>
+                <p>Advanced Diploma in Computer Applications with expanded coverage of office productivity tools and basic networking.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+             <div class="course-card" data-category="it">
+                <div class="icon-wrapper"><i class="fa-solid fa-school"></i></div>
+                <h3>PGDCA</h3>
+                <p>Post Graduate Diploma in Computer Applications for advanced computer science concepts and application development.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+
+            <!-- Accounting / Finance -->
+            <div class="course-card" data-category="finance">
+                <div class="icon-wrapper"><i class="fa-solid fa-calculator"></i></div>
+                <h3>Tally</h3>
+                <p>Core computerized accounting, inventory management, and digital ledger processing.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="finance">
+                <div class="icon-wrapper"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <h3>Tally Prime</h3>
+                <p>Modern accounting with GST, payroll, banking, and advanced taxation modules.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="finance">
+                <div class="icon-wrapper"><i class="fa-solid fa-table"></i></div>
+                <h3>Advanced Excel</h3>
+                <p>Data analysis, pivot tables, macros, VLOOKUP, and corporate data handling.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Design -->
+            <div class="course-card" data-category="design">
+                <div class="icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>Photoshop</h3>
+                <p>Professional photo editing, manipulation, retouching, and graphic creation.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="design">
+                <div class="icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+                <h3>CorelDRAW</h3>
+                <p>Vector graphics, logo designing, brochures, and commercial print design.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Modern Tech -->
+            <div class="course-card" data-category="tech">
+                <div class="icon-wrapper"><i class="fa-solid fa-robot"></i></div>
+                <h3>AI Tools Mastery</h3>
+                <p>Learn to leverage ChatGPT, Midjourney, and prompt engineering to boost productivity.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="course-card" data-category="tech">
+                <div class="icon-wrapper"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3>Digital Marketing</h3>
+                <p>SEO, Social Media Marketing, Google Ads, and comprehensive lead generation strategies.</p>
+                <a href="#apply" class="card-link">Join Today <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT ZONE (GAMES) -->
+    <section class="section" id="student-zone" style="background: rgba(37, 99, 235, 0.03);">
+        <div class="section-header reveal">
+            <span class="section-tag">Interactive Learning</span>
+            <h2 class="section-title">Student <span>Tool Zone</span></h2>
+            <p class="subtext">Take a break from theory! Play, test your skills, and improve your speed.</p>
+        </div>
+        <div class="games-container reveal">
+            <!-- Typing Test -->
+            <div class="game-box">
+                <h3><i class="fa-solid fa-keyboard" style="color:var(--primary);"></i> Speed Typing Test</h3>
+                <p style="color:var(--text-muted); margin-bottom:15px; font-size:0.9rem;">Type the text below as fast as
+                    possible.</p>
+                <div class="quote-display" id="quoteDisplay">Click start to load text...</div>
+                <input type="text" class="typing-input" id="typingInput" placeholder="Start typing here..."
+                    autocomplete="off" disabled>
+                <div class="typing-stats">
+                    <span>Time: <span id="timer">60</span>s</span>
+                    <span>WPM: <span id="wpm">0</span></span>
+                </div>
+                <button class="btn-primary" id="startTypingBtn">Start Test</button>
+            </div>
+
+            <!-- Memory Game -->
+            <div class="game-box">
+                <h3><i class="fa-solid fa-puzzle-piece" style="color:var(--primary);"></i> Tech Memory Puzzle</h3>
+                <p style="color:var(--text-muted); margin-bottom:15px; font-size:0.9rem;">Flip the cards and match the
+                    icons!</p>
+                <div class="memory-game" id="memoryBoard"></div>
+                <div style="margin: 20px 0; font-weight: 700; color: var(--text-main);">
+                    Moves taken: <span id="movesCount" style="color:var(--primary);">0</span>
+                </div>
+                <button class="btn-primary" id="restartMemBtn">Restart Game</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMPUS GALLERY -->
+    <section class="section" id="gallery">
+        <div class="section-header reveal">
+            <span class="section-tag">Infrastructure</span>
+            <h2 class="section-title">Life at <span>Deep CTC</span></h2>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Computer Lab">
+                <div class="gallery-overlay">
+                    <h4>Advanced Computer Lab</h4>
+                    <p>Fully equipped modern systems</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Smart Classroom">
+                <div class="gallery-overlay">
+                    <h4>Smart Classrooms</h4>
+                    <p>Digital boards for interactive learning</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Group Discussions">
+                <div class="gallery-overlay">
+                    <h4>Collaborative Learning</h4>
+                    <p>Fostering teamwork skills</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Training Sessions">
+                <div class="gallery-overlay">
+                    <h4>Expert Workshops</h4>
+                    <p>Industry-level training sessions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSION FORM -->
+    <section class="section" id="apply">
+        <div class="section-header reveal">
+            <span class="section-tag">Start Your Journey</span>
+            <h2 class="section-title">Apply For <span>Admission</span></h2>
+            <p class="subtext">Fill out the form below to inquire or enroll. Our team will contact you shortly.</p>
+        </div>
+        <div class="form-container reveal">
+            <form id="applyForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" required>
+                        <label>Full Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="phone" name="phone" required>
+                        <label>Phone Number</label>
+                    </div>
+                    <div class="input-group full">
+                        <input type="email" id="email" name="email" required>
+                        <label>Email Address</label>
+                    </div>
+                    <div class="input-group full">
+                        <select id="course" name="course" required>
+                            <option value="" disabled selected></option>
+                            <option value="ADCA">ADCA</option>
+                            <option value="ADCA+">ADCA+</option>
+                            <option value="ADCA Pro">ADCA Pro</option>
+                            <option value="DCA">DCA</option>
+                            <option value="DCA+">DCA+</option>
+                            <option value="PGDCA">PGDCA</option>
+                            <option value="Tally">Tally</option>
+                            <option value="Tally Prime">Tally Prime</option>
+                            <option value="Advanced Excel">Advanced Excel</option>
+                            <option value="Photoshop">Photoshop</option>
+                            <option value="CorelDRAW">CorelDRAW</option>
+                            <option value="AI Tools">AI Tools</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Other">Other Course</option>
+                        </select>
+                        <label
+                            style="top:-20px; left:5px; font-size:0.8rem; color:var(--primary); font-weight:600;">Select
+                            Program</label>
+                    </div>
+                    <div class="input-group full">
+                        <textarea id="message" name="message" rows="3" required></textarea>
+                        <label>Your Inquiry or Message</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;">
+                    Submit Application <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 15px;">
+                    <i class="fa-solid fa-graduation-cap" style="font-size: 1.8rem; color: var(--primary);"></i>
+                    <h3 style="font-size: 1.4rem;">DEEP <span>CTC</span></h3>
+                </a>
+                <p>Empowering students with modern computer skills, certifications, and career readiness for the digital
+                    age.</p>
+                <div class="social-links" style="margin-top: 15px;">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#courses">All Courses</a>
+                <a href="#student-zone">Student Zone</a>
+                <a href="#gallery">Campus Gallery</a>
+            </div>
+            <div class="footer-col">
+                <h4>Top Programs</h4>
+                <a href="#courses">ADCA & DCA</a>
+                <a href="#courses">Tally Prime & Excel</a>
+                <a href="#courses">Digital Marketing</a>
+                <a href="#courses">Graphics & Design</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot" style="color:var(--primary); width:20px;"></i> Sohanriya Bazar katey gopalganj Bihar,841437</p>
+                <p><i class="fa-solid fa-phone" style="color:var(--primary); width:20px;"></i> +91 9199548790 , 6209370089</p>
+                <p><i class="fa-brands fa-whatsapp" style="color:var(--primary); width:20px;"></i> <a href="https://wa.me/919199548790" target="_blank" style="color: var(--text-muted); text-decoration: none;">+91 9199548790</a></p>
+                <p><i class="fa-solid fa-envelope" style="color:var(--primary); width:20px;"></i> </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Deep Computer Training Center. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- UTILITIES -->
+    <a href="#home" class="scroll-top" id="scrollTop"><i class="fa-solid fa-arrow-up"></i></a>
+    <div id="toastBox"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // 1. Preloader
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("preloader").style.opacity = "0";
+                setTimeout(() => document.getElementById("preloader").style.display = "none", 500);
+            }, 500);
+        });
+
+        // 2. Custom Cursor (Desktop Only)
+        const cursor = document.querySelector('.cursor');
+        const cursorTrail = document.querySelector('.cursor-trail');
+        document.addEventListener('mousemove', e => {
+            if (window.innerWidth > 991) {
+                cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+                setTimeout(() => { cursorTrail.style.left = e.clientX + 'px'; cursorTrail.style.top = e.clientY + 'px'; }, 50);
+            }
+        });
+
+        // 3. Theme Toggle & Mobile Menu
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlDoc = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            if (htmlDoc.getAttribute('data-theme') === 'dark') {
+                htmlDoc.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            } else {
+                htmlDoc.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+        });
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileBtn.innerHTML = navLinks.classList.contains('active') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 990) {
+                    navLinks.classList.remove('active');
+                    mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            });
+        });
+
+        // 4. Scroll & Navbar
+        window.addEventListener('scroll', () => {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progress-bar').style.width = (winScroll / height) * 100 + "%";
+
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+            if (window.scrollY > 500) scrollTopBtn.classList.add('show');
+            else scrollTopBtn.classList.remove('show');
+        });
+
+        // 5. Typing Hero
+        const typeText = document.getElementById("type-text");
+        const words = ["Computer Basics.", "Tally Prime.", "Advanced Excel.", "Digital Marketing.", "AI Tools."];
+        let wordIdx = 0, charIdx = 0, isDel = false;
+        function type() {
+            const word = words[wordIdx];
+            if (isDel) { typeText.textContent = word.substring(0, charIdx - 1); charIdx--; }
+            else { typeText.textContent = word.substring(0, charIdx + 1); charIdx++; }
+
+            let speed = isDel ? 50 : 100;
+            if (!isDel && charIdx === word.length) { speed = 2000; isDel = true; }
+            else if (isDel && charIdx === 0) { isDel = false; wordIdx = (wordIdx + 1) % words.length; speed = 500; }
+            setTimeout(type, speed);
+        }
+        document.addEventListener("DOMContentLoaded", type);
+
+        // 6. Animations & Stats Counter
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        reveals.forEach(r => observer.observe(r));
+
+        let counterDone = false;
+        window.addEventListener('scroll', () => {
+            const stats = document.querySelector('.stats-grid');
+            if (stats && !counterDone && stats.getBoundingClientRect().top < window.innerHeight) {
+                counterDone = true;
+                document.querySelectorAll('.counter').forEach(c => {
+                    const target = +c.getAttribute('data-target');
+                    const update = () => {
+                        const count = +c.innerText;
+                        const inc = target / 100;
+                        if (count < target) { c.innerText = Math.ceil(count + inc); setTimeout(update, 20); }
+                        else c.innerText = target + "+";
+                    };
+                    update();
+                });
+            }
+        });
+
+        // 7. Course Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.course-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) card.style.display = 'flex';
+                    else card.style.display = 'none';
+                });
+            });
+        });
+
+        // 8. Typing Game
+        const quotes = ["Technology brings people together.", "Learning to code is creating magic.", "Practice makes a man perfect.", "Consistency is the ultimate key."];
+        let timer = 60, timeInterval, charArray = [];
+        const qDisplay = document.getElementById('quoteDisplay'), tInput = document.getElementById('typingInput'), startBtn = document.getElementById('startTypingBtn'), timeDisp = document.getElementById('timer'), wpmDisp = document.getElementById('wpm');
+
+        startBtn.addEventListener('click', () => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            qDisplay.innerHTML = '';
+            randomQuote.split('').forEach(char => {
+                const span = document.createElement('span'); span.innerText = char; qDisplay.appendChild(span);
+            });
+            charArray = qDisplay.querySelectorAll('span');
+            tInput.value = ''; tInput.disabled = false; tInput.focus();
+            timer = 60; timeDisp.innerText = timer; wpmDisp.innerText = '0';
+            startBtn.disabled = true; clearInterval(timeInterval);
+            timeInterval = setInterval(() => {
+                timer--; timeDisp.innerText = timer;
+                if (timer === 0) { clearInterval(timeInterval); tInput.disabled = true; startBtn.disabled = false; startBtn.innerText = "Try Again"; showToast("Time's Up! WPM: " + wpmDisp.innerText, 'success'); }
+            }, 1000);
+        });
+
+        tInput.addEventListener('input', () => {
+            const inputArr = tInput.value.split('');
+            let correctCount = 0;
+            charArray.forEach((span, idx) => {
+                const typedChar = inputArr[idx];
+                if (typedChar == null) { span.classList.remove('correct', 'incorrect'); }
+                else if (typedChar === span.innerText) { span.classList.add('correct'); span.classList.remove('incorrect'); correctCount++; }
+                else { span.classList.add('incorrect'); span.classList.remove('correct'); }
+            });
+            let timeElapsed = (60 - timer) / 60;
+            if (timeElapsed > 0) wpmDisp.innerText = Math.round((correctCount / 5) / timeElapsed);
+            if (inputArr.length === charArray.length) {
+                clearInterval(timeInterval); tInput.disabled = true; startBtn.disabled = false; startBtn.innerText = "Play Again"; showToast("Great Typing!", 'success');
+            }
+        });
+
+        // 9. Memory Game
+        const memIcons = ['fa-html5', 'fa-css3', 'fa-js', 'fa-react', 'fa-node', 'fa-python'];
+        let cards = [...memIcons, ...memIcons], hasFlipped = false, lockBoard = false, firstCard, secondCard, moves = 0, matched = 0;
+        const memBoard = document.getElementById('memoryBoard'), movesDisp = document.getElementById('movesCount');
+
+        function initMemoryGame() {
+            memBoard.innerHTML = ''; moves = 0; matched = 0; movesDisp.innerText = moves;
+            cards.sort(() => 0.5 - Math.random());
+            cards.forEach(icon => {
+                const card = document.createElement('div'); card.classList.add('mem-card'); card.dataset.icon = icon;
+                card.innerHTML = `<div class="mem-front"><i class="fa-brands ${icon}"></i></div><div class="mem-back"><i class="fa-solid fa-question"></i></div>`;
+                card.addEventListener('click', flipCard); memBoard.appendChild(card);
+            });
+        }
+        function flipCard() {
+            if (lockBoard || this === firstCard) return;
+            this.classList.add('flip');
+            if (!hasFlipped) { hasFlipped = true; firstCard = this; return; }
+            secondCard = this; moves++; movesDisp.innerText = moves; checkMatch();
+        }
+        function checkMatch() {
+            firstCard.dataset.icon === secondCard.dataset.icon ? disableCards() : unflipCards();
+        }
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard); secondCard.removeEventListener('click', flipCard);
+            resetBoard(); matched++;
+            if (matched === memIcons.length) setTimeout(() => showToast("You Won the Memory Game!", 'success'), 500);
+        }
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => { firstCard.classList.remove('flip'); secondCard.classList.remove('flip'); resetBoard(); }, 1000);
+        }
+        function resetBoard() { [hasFlipped, lockBoard] = [false, false];[firstCard, secondCard] = [null, null]; }
+        document.getElementById('restartMemBtn').addEventListener('click', initMemoryGame);
+        initMemoryGame();
+
+        // 10. Toasts Notification
+        const toastBox = document.getElementById('toastBox');
+        function showToast(msg, type) {
+            let toast = document.createElement('div'); toast.classList.add('toast', type);
+            let icon = type === 'success' ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-circle-xmark"></i>';
+            toast.innerHTML = `${icon} <div>${msg}</div>`; toastBox.appendChild(toast);
+            setTimeout(() => toast.classList.add('active'), 100);
+            setTimeout(() => { toast.classList.remove('active'); setTimeout(() => toast.remove(), 400); }, 4000);
+        }
+
+        // 11. EmailJS Form Submit
+        emailjs.init("fGvGrZTt2q7188vLb"); // Replace with your actual EmailJS User ID
+        const applyForm = document.getElementById('applyForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        applyForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...'; submitBtn.disabled = true;
+            emailjs.sendForm('service_otlurap', 'template_ecuzfeh', this).then(function () {
+                showToast('Application Submitted Successfully!', 'success'); applyForm.reset();
+                submitBtn.innerHTML = 'Submit Application <i class="fa-solid fa-paper-plane"></i>'; submitBtn.disabled = false;
+            }, function (error) {
+                console.log('FAILED...', error); showToast('Failed to send. Try again.', 'error');
+                submitBtn.innerHTML = 'Try Again <i class="fa-solid fa-paper-plane"></i>'; submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+
+</html>
